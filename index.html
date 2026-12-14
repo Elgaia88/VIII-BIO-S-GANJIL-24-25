@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duel Melawan Thanos: Kuis Sistem Pencernaan &amp; Peredaran Darah (24-25)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi utama & pencegahan scroll horizontal */
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090714;
+      color: #f8fafc;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Latar belakang kosmik & Infinity Stones halus */
+    .cosmic-bg {
+      background-color: #090714;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(126, 34, 206, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(234, 179, 8, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.14) 0%, transparent 50%);
+    }
+
+    /* Animasi mengambang karakter & arena */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Animasi Thanos terkena serangan pahlawan */
+    @keyframes thanosHit {
+      0% { transform: translateX(0) rotate(0deg) scale(1); filter: brightness(1); }
+      20% { transform: translateX(12px) rotate(4deg) scale(0.97); filter: brightness(1.8) saturate(1.5); }
+      40% { transform: translateX(-12px) rotate(-4deg) scale(0.97); filter: brightness(1.6); }
+      60% { transform: translateX(8px) rotate(2deg) scale(0.99); }
+      80% { transform: translateX(-6px) rotate(-2deg) scale(1); }
+      100% { transform: translateX(0) rotate(0deg) scale(1); filter: brightness(1); }
+    }
+
+    /* Animasi guncangan layar saat Thanos menyerang balik */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-7px, 4px); }
+      30% { transform: translate(7px, -5px); }
+      45% { transform: translate(-6px, -3px); }
+      60% { transform: translate(6px, 4px); }
+      75% { transform: translate(-3px, 2px); }
+    }
+
+    /* Animasi sinar energi serangan pahlawan menuju Thanos */
+    @keyframes beamShoot {
+      0% {
+        left: 16%;
+        opacity: 0;
+        transform: translateY(-50%) scale(0.6);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.1);
+      }
+      85% {
+        left: 76%;
+        opacity: 1;
+        transform: translateY(-50%) scale(1.25);
+      }
+      100% {
+        left: 84%;
+        opacity: 0;
+        transform: translateY(-50%) scale(1.6);
+      }
+    }
+
+    /* Animasi gelombang energi ungu saat Thanos menyerang */
+    @keyframes thanosBlast {
+      0% {
+        right: 16%;
+        opacity: 0;
+        transform: translateY(-50%) scale(0.6);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.15);
+      }
+      85% {
+        right: 76%;
+        opacity: 1;
+        transform: translateY(-50%) scale(1.25);
+      }
+      100% {
+        right: 84%;
+        opacity: 0;
+        transform: translateY(-50%) scale(1.6);
+      }
+    }
+
+    /* Animasi efek debu / kekalahan Thanos di akhir jika skor tinggi */
+    @keyframes dustFade {
+      0% { opacity: 1; transform: scale(1); filter: blur(0px); }
+      60% { opacity: 0.55; transform: scale(1.04) translateY(-4px); filter: blur(1.5px); }
+      100% { opacity: 0.25; transform: scale(0.95) translateY(8px); filter: blur(3px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .animate-thanos-hit {
+      animation: thanosHit 0.55s ease-in-out;
+    }
+
+    .animate-screen-shake {
+      animation: screenShake 0.45s ease-in-out;
+    }
+
+    .animate-beam-shoot {
+      animation: beamShoot 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-thanos-blast {
+      animation: thanosBlast 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-dust-fade {
+      animation: dustFade 1.4s ease-out forwards;
+    }
+
+    /* Tombol opsi kuis: pastikan teks dan latar selalu kontras tinggi & tidak pernah sama */
+    .option-btn {
+      background-color: #1e1b33;
+      color: #f8fafc;
+      border: 2px solid #3b3561;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: #2a2547;
+      border-color: #a855f7;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(168, 85, 247, 0.35);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Jawaban benar: hijau cerah dengan teks gelap kontras tinggi */
+    .option-correct {
+      background-color: #22c55e !important;
+      border-color: #86efac !important;
+      color: #052e16 !important;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.45);
+    }
+
+    .option-correct .option-badge {
+      background-color: #052e16 !important;
+      color: #dcfce7 !important;
+    }
+
+    /* Jawaban salah yang dipilih user: merah tegas dengan teks terang kontras tinggi */
+    .option-wrong {
+      background-color: #ef4444 !important;
+      border-color: #fca5a5 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
+    }
+
+    .option-wrong .option-badge {
+      background-color: #7f1d1d !important;
+      color: #ffffff !important;
+    }
+
+    /* Opsi yang tidak dipilih dan bukan jawaban benar saat sudah terjawab */
+    .option-dimmed {
+      background-color: #141124 !important;
+      border-color: #26223d !important;
+      color: #94a3b8 !important;
+      opacity: 0.72;
+    }
+  </style>
+</head>
+<body class="cosmic-bg min-h-screen flex flex-col justify-between selection:bg-purple-500 selection:text-white">
+
+  <!-- Container utama responsif -->
+  <div id="app-shell" class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1">
+
+    <!-- Header Judul Kuis -->
+    <header class="text-center mb-6 sm:mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/40 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide mb-3 shadow-md">
+        <span>INFINITY QUIZ ARENA</span>
+        <span>•</span>
+        <span>36 SOAL BIOLOGI</span>
+      </div>
+      <h1 id="main-quiz-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+        Duel Melawan Thanos: Kuis Sistem Pencernaan &amp; Peredaran Darah (24-25)
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+        Jawab setiap soal dengan tepat untuk melemahkan <span class="text-purple-300 font-semibold">Thanos</span> dan <span class="text-amber-300 font-semibold">Infinity Gauntlet</span>!
+      </p>
+    </header>
+
+    <!-- Notifikasi / Message Box pengganti alert() -->
+    <div id="message-banner" class="hidden mb-5 rounded-2xl px-4 py-3 text-sm sm:text-base font-medium border transition-all" role="alert"></div>
+
+    <!-- ==================== HALAMAN 1: SETUP / LOBI AWAL ==================== -->
+    <section id="start-screen" class="bg-slate-900/85 backdrop-blur-md border border-purple-500/30 rounded-3xl p-5 sm:p-8 shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+        <!-- Kolom Kiri: Ilustrasi Duel Pembuka -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-purple-950/60 to-slate-950/80 border border-purple-400/20 rounded-2xl p-5 text-center">
+          <div class="w-44 h-44 sm:w-52 sm:h-52 animate-float-slow flex items-center justify-center">
+            <!-- SVG Karakter Thanos & Infinity Gauntlet -->
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_28px_rgba(168,85,247,0.45)]" aria-label="Ilustrasi Thanos">
+              <!-- Aura kosmik -->
+              <circle cx="110" cy="112" r="88" fill="url(#thanosAura)" opacity="0.35" />
+              <defs>
+                <radialGradient id="thanosAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a855f7" />
+                  <stop offset="70%" stop-color="#4c1d95" />
+                  <stop offset="100%" stop-color="#090714" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="armorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="55%" stop-color="#b45309" />
+                  <stop offset="100%" stop-color="#78350f" />
+                </linearGradient>
+                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#9333ea" />
+                  <stop offset="100%" stop-color="#581c87" />
+                </linearGradient>
+              </defs>
+
+              <!-- Bahu & Armor Emas -->
+              <path d="M42 185 C46 138, 72 122, 110 122 C148 122, 174 138, 178 185 Z" fill="url(#armorGrad)" stroke="#fde68a" stroke-width="2.5" />
+              <path d="M62 128 L85 162 L110 140 L135 162 L158 128" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Leher & Kepala Ungu -->
+              <rect x="92" y="102" width="36" height="26" rx="8" fill="url(#skinGrad)" />
+              <path d="M72 64 C72 38, 148 38, 148 64 L144 102 C142 116, 126 124, 110 124 C94 124, 78 116, 76 102 Z" fill="url(#skinGrad)" stroke="#c084fc" stroke-width="2" />
+
+              <!-- Dagu berkerut khas Thanos -->
+              <path d="M98 106 Q110 113 122 106" fill="none" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M101 113 Q110 118 119 113" fill="none" stroke="#3b0764" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Alis & Mata tajam -->
+              <path d="M81 74 L102 80" stroke="#2e1065" stroke-width="4" stroke-linecap="round" />
+              <path d="M139 74 L118 80" stroke="#2e1065" stroke-width="4" stroke-linecap="round" />
+              <circle cx="92" cy="83" r="4.5" fill="#fef08a" />
+              <circle cx="128" cy="83" r="4.5" fill="#fef08a" />
+              <circle cx="92" cy="83" r="2" fill="#dc2626" />
+              <circle cx="128" cy="83" r="2" fill="#dc2626" />
+
+              <!-- Ekspresi seringai -->
+              <path d="M91 96 Q110 104 129 96" fill="none" stroke="#2e1065" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Infinity Gauntlet di sisi kanan bawah -->
+              <g transform="translate(132, 134)">
+                <rect x="6" y="14" width="44" height="44" rx="11" fill="url(#armorGrad)" stroke="#fde047" stroke-width="2.5" />
+                <rect x="12" y="2" width="9" height="15" rx="4" fill="#d97706" stroke="#fde047" stroke-width="1.8" />
+                <rect x="23" y="0" width="9" height="17" rx="4" fill="#d97706" stroke="#fde047" stroke-width="1.8" />
+                <rect x="34" y="2" width="9" height="15" rx="4" fill="#d97706" stroke="#fde047" stroke-width="1.8" />
+                <!-- 6 Infinity Stones -->
+                <circle cx="16" cy="26" r="4" fill="#ef4444" />
+                <circle cx="28" cy="24" r="4.5" fill="#f97316" />
+                <circle cx="40" cy="26" r="4" fill="#eab308" />
+                <circle cx="17" cy="39" r="4" fill="#22c55e" />
+                <circle cx="28" cy="40" r="4.5" fill="#3b82f6" />
+                <circle cx="39" cy="39" r="4" fill="#a855f7" />
+              </g>
+            </svg>
+          </div>
+          <div class="mt-2">
+            <div class="text-base sm:text-lg font-bold text-amber-300">THANOS &amp; INFINITY GAUNTLET</div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Skor = <span class="font-mono text-emerald-300">(Jumlah Benar ÷ Total Soal) × 100</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Nama & Pilihan Durasi -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <label for="player-name-input" class="block text-sm sm:text-base font-bold text-slate-100 mb-2">
+              Nama Pemain Kuis
+            </label>
+            <input
+              type="text"
+              id="player-name-input"
+              maxlength="40"
+              placeholder="Contoh: Avengers Hero / Nama Kamu..."
+              class="w-full rounded-2xl bg-slate-950/90 border-2 border-purple-500/40 focus:border-amber-400 focus:outline-none px-4 py-3.5 text-base text-white placeholder-slate-400 transition"
+            />
+            <p class="mt-1.5 text-xs text-slate-400">
+              Jika dikosongkan, nama otomatis menggunakan <span class="text-purple-300 font-medium">Pahlawan Biologi</span>.
+            </p>
+          </div>
+
+          <div>
+            <span class="block text-sm sm:text-base font-bold text-slate-100 mb-2.5">
+              Pilih Durasi Waktu per Soal
+            </span>
+            <div id="duration-options" class="grid grid-cols-3 gap-3">
+              <button
+                type="button"
+                data-duration="15"
+                class="duration-btn rounded-2xl py-3.5 px-3 font-bold text-sm sm:text-base border-2 border-purple-500/40 bg-slate-950/80 text-slate-200 hover:border-amber-400 hover:text-white transition cursor-pointer"
+              >
+                15 Detik
+              </button>
+              <button
+                type="button"
+                data-duration="30"
+                class="duration-btn rounded-2xl py-3.5 px-3 font-bold text-sm sm:text-base border-2 border-amber-400 bg-amber-400 text-slate-950 shadow-lg transition cursor-pointer"
+              >
+                30 Detik
+              </button>
+              <button
+                type="button"
+                data-duration="60"
+                class="duration-btn rounded-2xl py-3.5 px-3 font-bold text-sm sm:text-base border-2 border-purple-500/40 bg-slate-950/80 text-slate-200 hover:border-amber-400 hover:text-white transition cursor-pointer"
+              >
+                1 Menit
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-purple-950/40 border border-purple-500/25 p-4 text-xs sm:text-sm text-slate-300 space-y-1">
+            <p class="font-semibold text-purple-200">Aturan Duel Singkat:</p>
+            <p>• Seluruh <strong class="text-white">36 soal</strong> dan pilihan jawaban diacak setiap memulai kuis baru.</p>
+            <p>• Jawaban <strong class="text-emerald-300">benar</strong> meluncurkan serangan ke Thanos (<strong class="text-emerald-300">hijau</strong>); jawaban <strong class="text-rose-400">salah</strong> (<strong class="text-rose-400">merah</strong>) atau waktu habis memberi kesempatan Thanos menyerang balik.</p>
+          </div>
+
+          <button
+            type="button"
+            id="start-quiz-btn"
+            class="w-full rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-base sm:text-lg py-4 px-6 shadow-[0_10px_30px_rgba(250,204,21,0.35)] active:scale-[0.99] transition cursor-pointer"
+          >
+            Mulai Duel Melawan Thanos!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: ARENA DUEL & SOAL ==================== -->
+    <section id="quiz-screen" class="hidden space-y-5">
+
+      <!-- Papan Status Pemain, Skor Sementara & Kontrol -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-purple-500/30 rounded-2xl px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-xs sm:text-sm text-slate-300">Pemain:</span>
+          <span id="hud-player-name" class="text-sm sm:text-base font-bold text-amber-300">-</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold">
+          <div class="bg-slate-950/90 border border-slate-700/80 px-3 py-1.5 rounded-xl">
+            Soal: <span id="hud-question-counter" class="text-white font-bold">1 / 36</span>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-500/40 px-3 py-1.5 rounded-xl text-emerald-300">
+            Benar: <span id="hud-correct-count" class="font-bold">0</span>
+          </div>
+          <div class="bg-slate-950/90 border border-purple-500/40 px-3 py-1.5 rounded-xl text-purple-200">
+            Skor: <span id="hud-live-score" class="font-bold">0.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arena Animasi Pertarungan Melawan Thanos -->
+      <div id="battle-arena" class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/90 via-slate-900/95 to-purple-950/90 border border-purple-500/35 p-4 sm:p-6 shadow-2xl">
+        <!-- Efek sinar serangan pahlawan -->
+        <div id="hero-attack-beam" class="hidden pointer-events-none absolute top-1/2 z-20 flex items-center gap-1">
+          <span class="w-14 sm:w-20 h-3 sm:h-4 rounded-full bg-gradient-to-r from-cyan-300 via-emerald-300 to-yellow-200 shadow-[0_0_24px_#34d399]"></span>
+          <span class="text-lg sm:text-2xl">⚡</span>
+        </div>
+
+        <!-- Efek serangan balik Thanos -->
+        <div id="thanos-attack-beam" class="hidden pointer-events-none absolute top-1/2 z-20 flex items-center gap-1">
+          <span class="text-lg sm:text-2xl">🔮</span>
+          <span class="w-14 sm:w-20 h-3 sm:h-4 rounded-full bg-gradient-to-l from-purple-400 via-fuchsia-500 to-rose-500 shadow-[0_0_24px_#c084fc]"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-11 gap-4 items-center">
+          <!-- Sisi Kiri: Pahlawan / Pemain -->
+          <div class="sm:col-span-5 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+              <span class="text-cyan-300 flex items-center gap-1.5">
+                <span>🛡️</span>
+                <span id="arena-hero-label">Pahlawan</span>
+              </span>
+              <span id="hero-hp-text" class="text-slate-200 font-mono">100%</span>
+            </div>
+            <div class="w-full h-3.5 sm:h-4 rounded-full bg-slate-950 border border-cyan-500/30 overflow-hidden p-0.5">
+              <div id="hero-hp-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 100%;"></div>
+            </div>
+            <p id="battle-status-left" class="text-xs text-slate-300 truncate">Siap melancarkan serangan ilmu pengetahuan!</p>
+          </div>
+
+          <!-- Tengah: VS Badge -->
+          <div class="sm:col-span-1 flex justify-center">
+            <div class="w-10 h-10 rounded-full bg-amber-400/15 border border-amber-400/50 flex items-center justify-center font-black text-xs sm:text-sm text-amber-300 shadow-inner">
+              VS
+            </div>
+          </div>
+
+          <!-- Sisi Kanan: Thanos & HP Bar -->
+          <div class="sm:col-span-5 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+              <span class="text-purple-300 flex items-center gap-1.5">
+                <span>🧤</span>
+                <span>THANOS HP</span>
+              </span>
+              <span id="thanos-hp-text" class="text-amber-300 font-mono">100%</span>
+            </div>
+            <div class="w-full h-3.5 sm:h-4 rounded-full bg-slate-950 border border-purple-500/40 overflow-hidden p-0.5">
+              <div id="thanos-hp-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-purple-500 to-amber-400 transition-all duration-500" style="width: 100%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p id="battle-status-right" class="text-xs text-purple-200 truncate">Menggenggam Infinity Gauntlet...</p>
+              <!-- Mini SVG Thanos di Arena -->
+              <div id="arena-thanos-avatar" class="w-11 h-11 shrink-0">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <circle cx="50" cy="52" r="42" fill="#581c87" stroke="#f59e0b" stroke-width="3" />
+                  <path d="M24 34 L42 40 M76 34 L58 40" stroke="#2e1065" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="38" cy="44" r="4" fill="#fde047" />
+                  <circle cx="62" cy="44" r="4" fill="#fde047" />
+                  <path d="M36 62 Q50 69 64 62" fill="none" stroke="#2e1065" stroke-width="3" stroke-linecap="round" />
+                  <path d="M43 70 Q50 75 57 70" fill="none" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Pertanyaan Utama -->
+      <div class="bg-slate-900/90 backdrop-blur-md border border-purple-500/30 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+
+        <!-- Bagian Atas Soal: Countdown Timer -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-purple-300">
+                Waktu Hitung Mundur
+              </span>
+              <span id="question-note-badge" class="hidden text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 font-medium"></span>
+            </div>
+            <div id="timer-readout" class="text-lg sm:text-2xl font-extrabold font-mono text-amber-300">
+              30d
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="timer-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <div>
+          <div id="question-index-label" class="text-xs sm:text-sm font-bold text-amber-300 mb-1.5">
+            Pertanyaan #1
+          </div>
+          <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-white leading-snug">
+            Memuat pertanyaan...
+          </h2>
+        </div>
+
+        <!-- Daftar Pilihan Jawaban -->
+        <div id="options-container" class="grid grid-cols-1 gap-3">
+          <!-- Tombol opsi di-render dinamis oleh JavaScript -->
+        </div>
+
+        <!-- Feedback Jawaban / Waktu Habis & Tombol Lanjut -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1">
+            <div id="feedback-title" class="text-base sm:text-lg font-extrabold"></div>
+            <p id="feedback-detail" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+          <button
+            type="button"
+            id="next-question-btn"
+            class="shrink-0 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-3 text-sm sm:text-base shadow-lg transition cursor-pointer"
+          >
+            Soal Berikutnya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: HASIL DUEL & REVIEW LENGKAP ==================== -->
+    <section id="result-screen" class="hidden space-y-6">
+
+      <!-- Kartu Ringkasan Skor & Animasi Akhir Melawan Thanos -->
+      <div class="bg-slate-900/90 backdrop-blur-md border border-purple-500/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+          <!-- Animasi Hasil Thanos -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-950/80 border border-purple-500/25 rounded-2xl p-5 text-center">
+            <div id="result-thanos-visual" class="w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center">
+              <!-- SVG hasil (kalah/debu atau menang dengan gauntlet) diisi via JS -->
+            </div>
+            <div id="result-battle-verdict" class="mt-2 text-base sm:text-lg font-extrabold text-amber-300"></div>
+            <p id="result-battle-subtext" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+          </div>
+
+          <!-- Ringkasan Nilai & Formula -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Hasil Pertarungan</span>
+              <h2 id="result-quiz-title" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+                Duel Melawan Thanos: Kuis Sistem Pencernaan &amp; Peredaran Darah (24-25)
+              </h2>
+              <p class="text-sm text-slate-300 mt-1">
+                Pemain: <span id="result-player-name" class="font-bold text-amber-300">-</span> • Durasi per soal: <span id="result-duration-label" class="font-bold text-purple-200">-</span>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-2xl bg-slate-950/90 border border-amber-400/40 p-4">
+                <div class="text-xs text-slate-400 font-semibold">SKOR AKHIR</div>
+                <div id="result-final-score" class="text-2xl sm:text-3xl font-black text-amber-300 mt-1">0</div>
+                <div id="result-score-formula" class="text-[11px] text-slate-400 font-mono mt-1">(0 / 36) × 100</div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-950/90 border border-emerald-500/40 p-4">
+                <div class="text-xs text-slate-400 font-semibold">JAWABAN BENAR</div>
+                <div id="result-correct-total" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0</div>
+                <div id="result-total-questions-label" class="text-xs text-slate-400 mt-1">dari 36 soal</div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-950/90 border border-rose-500/40 p-4">
+                <div class="text-xs text-slate-400 font-semibold">SALAH / WAKTU HABIS</div>
+                <div id="result-wrong-total" class="text-2xl sm:text-3xl font-black text-rose-400 mt-1">0</div>
+                <div class="text-xs text-slate-400 mt-1">perlu latihan ulang</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button
+                type="button"
+                id="play-again-btn"
+                class="flex-1 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-extrabold text-base py-3.5 px-5 shadow-lg transition cursor-pointer"
+              >
+                Main Lagi (Acak Ulang)
+              </button>
+              <button
+                type="button"
+                id="back-to-lobby-btn"
+                class="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm sm:text-base py-3.5 px-5 transition cursor-pointer"
+              >
+                Ganti Nama / Durasi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian Review Seluruh 36 Soal -->
+      <div class="bg-slate-900/90 backdrop-blur-md border border-purple-500/30 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800 pb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Review Lengkap Semua Soal</h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Periksa kembali setiap pertanyaan, pilihan jawaban kamu, dan kunci jawaban yang benar.
+            </p>
+          </div>
+          <span id="review-summary-badge" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-bold bg-purple-950 border border-purple-500/40 text-purple-200">
+            36 Soal Ditinjau
+          </span>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Item review dirender dinamis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer Ringkas -->
+  <footer class="text-center py-5 px-4 text-xs text-slate-400 border-t border-slate-900">
+    Kuis Biologi Sistem Pencernaan &amp; Peredaran Darah Manusia (24-25) • Duel Melawan Thanos
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI JUDUL & BANK 36 SOAL DARI FILE "x 24-25 full.docx"
+     * Seluruh 36 soal dimuat lengkap tanpa ada yang terlewat.
+     * Prefiks huruf opsi dirapikan agar seragam, dan 1 baris enzim ("Amilase,
+     * memecah amilum menjadi maltosa") dilengkapi 4 opsi pilihan ganda akurat.
+     * =========================================================================
+     */
+    const QUIZ_TITLE = "Duel Melawan Thanos: Kuis Sistem Pencernaan & Peredaran Darah (24-25)";
+
+    const RAW_QUESTIONS = [
+      {
+        id: 1,
+        question: "Proses penyerapan sari-sari makanan berlangsung di...",
+        options: ["Kolon", "Jejunum", "Ileum", "Duodenum"],
+        correctAnswer: "Ileum"
+      },
+      {
+        id: 2,
+        question: "Xerostomia merupakan penyakit yang terjadi pada bagian...",
+        options: ["Rongga mulut", "Rongga usus", "Rongga dada", "Rongga perut"],
+        correctAnswer: "Rongga mulut"
+      },
+      {
+        id: 3,
+        question: "Enzim-enzim yang dihasilkan getah lambung adalah...",
+        options: ["Asam klorida, tripsin", "HCl, air dan pitalin", "Renin dan pepsin", "Kimus dan amilase"],
+        correctAnswer: "Renin dan pepsin"
+      },
+      {
+        id: 4,
+        question: "Seseorang yang makanannya kurang sayur dan buah-buahan (serat) akan mudah terkena gangguan...",
+        options: ["Diare", "Sembelit", "Rakitis", "Dermatitis"],
+        correctAnswer: "Sembelit"
+      },
+      {
+        id: 5,
+        question: "Feses pada manusia berwarna kuning kecoklatan, warna tersebut berasal dari zat warna empedu yang dihasilkan di organ...",
+        options: ["Hati", "Ileum", "Lambung", "Usus 12 jari"],
+        correctAnswer: "Hati"
+      },
+      {
+        id: 6,
+        question: "Organ-organ pencernaan pada manusia dibedakan menjadi saluran pencernaan dan kelenjar pencernaan. Organ yang memiliki fungsi keduanya adalah...",
+        options: ["Lambung dan hati", "Usus halus dan lambung", "Pankreas dan usus besar", "Hati dan Pankreas"],
+        correctAnswer: "Usus halus dan lambung"
+      },
+      {
+        id: 7,
+        question: "Enzim manakah yang sesuai dengan pasangan fungsi: \"Amilase, memecah amilum menjadi maltosa\"?",
+        options: [
+          "Amilase, memecah amilum menjadi maltosa",
+          "Pepsin, memecah lemak menjadi asam lemak",
+          "Lipase, memecah protein menjadi glukosa",
+          "Renin, memecah zat tepung menjadi sukrosa"
+        ],
+        correctAnswer: "Amilase, memecah amilum menjadi maltosa",
+        note: "Dilengkapi 4 opsi pilihan ganda dari pernyataan dokumen"
+      },
+      {
+        id: 8,
+        question: "Gigi berfungsi sebagai alat pencernaan mekanis karena membantu memecah makanan. Gigi yang berfungsi untuk mengoyak makanan adalah...",
+        options: [
+          "Molar/ gigi geraham depan",
+          "Incisor/ gigi seri",
+          "Caninus/ gigi taring",
+          "Premolar/ gigi geraham belakang"
+        ],
+        correctAnswer: "Caninus/ gigi taring"
+      },
+      {
+        id: 9,
+        question: "Pada sistem pencernaan manusia, dimanakah pertama kali terjadi pencernaan kimiawi protein...",
+        options: ["Mulut", "Lambung", "Usus Halus", "Kerongkongan"],
+        correctAnswer: "Lambung"
+      },
+      {
+        id: 10,
+        question: "Fungsi usus besar pada sistem pencernaan manusia adalah...",
+        options: [
+          "Mengatur kadar garam",
+          "Menyerap sari-sari makanan",
+          "Mengatur kadar air pada feses",
+          "Menghancurkan sisa-sisa makanan"
+        ],
+        correctAnswer: "Mengatur kadar air pada feses"
+      },
+      {
+        id: 11,
+        question: "Di antara zat makanan berikut, yang masuk ke pembuluh getah bening adalah...",
+        options: [
+          "Asam amino dan asam lemak",
+          "Garam mineral dan vitamin",
+          "Asam lemak dan gliserol",
+          "Glukosa dan garam mineral"
+        ],
+        correctAnswer: "Asam lemak dan gliserol"
+      },
+      {
+        id: 12,
+        question: "Parotitis merupakan penyakit sistem pencernaan makanan yang disebabkan oleh...",
+        options: ["Virus", "Bakteri", "Protozoa", "Jamur"],
+        correctAnswer: "Virus"
+      },
+      {
+        id: 13,
+        question: "Mikroorganisme yang masuk bersama makanan, akan dibunuh di dalam lambung oleh...",
+        options: ["Asam urat", "Asam klorida", "Asam sulfat", "Asam amino"],
+        correctAnswer: "Asam klorida"
+      },
+      {
+        id: 14,
+        question: "Apendisitis adalah gangguan sistem pencernaan yang menyebabkan...",
+        options: [
+          "Radang pada dinding lambung",
+          "Produksi saliva yang sangat sedikit",
+          "Rusaknya sel-sel pada pankreas",
+          "Infeksi pada usus buntu"
+        ],
+        correctAnswer: "Infeksi pada usus buntu"
+      },
+      {
+        id: 15,
+        question: "Kontraksi otot kerongkongan menyebabkan makanan bergerak masuk menuju lambung, gerakan ini disebut gerak...",
+        options: ["Membuka dan menutup", "Sentripugal", "Melebar dan mengecil", "Peristaltik"],
+        correctAnswer: "Peristaltik"
+      },
+      {
+        id: 16,
+        question: "Jenis bakteri baik yang membantu proses pembusukkan sisa makanan di usus besar adalah...",
+        options: [
+          "Campylobacter coli",
+          "Escherichia coli",
+          "Entamoeba coli",
+          "Campylobakter coli"
+        ],
+        correctAnswer: "Escherichia coli"
+      },
+      {
+        id: 17,
+        question: "Bagian gigi yang mengandung pembuluh darah dan urat saraf adalah...",
+        options: ["Rongga gigi", "Karang gigi", "Lapisan email gigi", "Akar gigi"],
+        correctAnswer: "Rongga gigi"
+      },
+      {
+        id: 18,
+        question: "Berikut ini beberapa tindakan yang dapat dilakukan untuk menjaga dan merawat organ-organ sistem pencernaan, kecuali...",
+        options: [
+          "Minum air putih setelah bangun pagi",
+          "Sering mengonsumsi makanan yang terlalu panas, dingin, asam, asin dan pedas",
+          "Mengunyah makanan sebelum ditelan",
+          "Makan sambil duduk dan tidak tergesa-gesa"
+        ],
+        correctAnswer: "Sering mengonsumsi makanan yang terlalu panas, dingin, asam, asin dan pedas"
+      },
+      {
+        id: 19,
+        question: "Sel darah merah mengandung hemoglobin yang berperan mengangkut...",
+        options: [
+          "Glukosa, asam lemak dan gliserol",
+          "Oksigen dan karbon dioksida",
+          "Vitamin dan mineral",
+          "Oksigen dan hormon"
+        ],
+        correctAnswer: "Oksigen dan karbon dioksida"
+      },
+      {
+        id: 20,
+        question: "Protein yang membentuk benang-benang dan membantu proses pembekuan darah ketika luka disebut...",
+        options: ["Globulin", "Antibodi", "Fibrinogen", "Albumin"],
+        correctAnswer: "Fibrinogen"
+      },
+      {
+        id: 21,
+        question: "Perbedaan antara sirkulasi darah kecil dengan sirkulasi darah besar adalah...",
+        options: [
+          "Pada saat darah mencapai sirkulasi sistemik frekuensi denyut jantung lebih tinggi",
+          "Pada sirkulasi darah kecil darah kekurangan eritrosit",
+          "Pada sirkulasi darah besar, darah yang diangkut kaya akan leukosit",
+          "Pada sirkulasi darah kecil, vena pulmonalis mengandung darah yang kaya oksigen"
+        ],
+        correctAnswer: "Pada sirkulasi darah kecil, vena pulmonalis mengandung darah yang kaya oksigen"
+      },
+      {
+        id: 22,
+        question: "Katup yang terdapat antara aorta dan bilik kiri adalah...",
+        options: [
+          "Katup tiga daun",
+          "Katup mitral",
+          "Katup bulan sabit",
+          "Katup dua daun"
+        ],
+        correctAnswer: "Katup bulan sabit"
+      },
+      {
+        id: 23,
+        question: "Bagian jantung yang menerima darah kaya oksigen dari paru-paru adalah...",
+        options: [
+          "Ventrikel dexter",
+          "Atrium dexter",
+          "Atrium sinister",
+          "Ventrikel sinister"
+        ],
+        correctAnswer: "Atrium sinister"
+      },
+      {
+        id: 24,
+        question: "Berikut ini yang termasuk bagian dari komponen padat darah adalah...",
+        options: ["Leukosit", "Fibrinogen", "Serum", "Albumin"],
+        correctAnswer: "Leukosit"
+      },
+      {
+        id: 25,
+        question: "Keping-keping darah tidak dapat hidup setelah...",
+        options: ["120 hari", "40 hari", "13 hari", "9 hari"],
+        correctAnswer: "9 hari"
+      },
+      {
+        id: 26,
+        question: "Pembuluh darah yang membawa darah dari seluruh tubuh menuju jantung adalah...",
+        options: [
+          "Arteri pulmonalis",
+          "Aorta",
+          "Vena cava",
+          "Vena pulmonalis"
+        ],
+        correctAnswer: "Vena cava"
+      },
+      {
+        id: 27,
+        question: "Protein dalam eritrosit yang dapat digumpalkan disebut...",
+        options: [
+          "Aglutinasi",
+          "Anti-aglutinogen",
+          "Aglutinogen",
+          "Aglutinin"
+        ],
+        correctAnswer: "Aglutinogen"
+      },
+      {
+        id: 28,
+        question: "Tekanan darah Pak Teguh yang ditunjukkan oleh sphygmomanometer adalah 140/86 mmHg. Angka 86 menunjukkan tekanan...",
+        options: [
+          "Tekanan darah di ventrikel saat menguncup",
+          "Saat darah keluar dari jantung",
+          "Keadaan pada saat ruang jantung relaksasi",
+          "Saat bilik menguncup"
+        ],
+        correctAnswer: "Keadaan pada saat ruang jantung relaksasi"
+      },
+      {
+        id: 29,
+        question: "Komponen darah yang mengandung mineral, hormor, air, antibodi dan zat-zat sisa adalah...",
+        options: [
+          "Leukosit",
+          "Plasma darah",
+          "Trombosit",
+          "Eritrosit"
+        ],
+        correctAnswer: "Plasma darah"
+      },
+      {
+        id: 30,
+        question: "Beredarnya darah ke seluruh tubuh dapat terjadi karena...",
+        options: [
+          "Pembuluh balik berkontraksi",
+          "Pembuluh nadi relaksasi",
+          "Otot jantung berkontraksi",
+          "Otot jantung relaksasi"
+        ],
+        correctAnswer: "Otot jantung berkontraksi"
+      },
+      {
+        id: 31,
+        question: "Bentuk sel darah ini bulat pipih, cekung pada kedua sisinya, tidak memiliki inti sel dan jika sudah tua sel darah ini akan dirombak di hati. Sel darah tersebut adalah....",
+        options: [
+          "Plasma darah",
+          "Trombosit",
+          "Eritrosit",
+          "Leukosit"
+        ],
+        correctAnswer: "Eritrosit"
+      },
+      {
+        id: 32,
+        question: "Otot dinding jantung lebih tebal adalah...",
+        options: [
+          "Serambi kiri",
+          "Bilik kiri",
+          "Bilik kanan",
+          "Serambi kanan"
+        ],
+        correctAnswer: "Bilik kiri"
+      },
+      {
+        id: 33,
+        question: "Enzim yang berperan dalam proses pembekuan darah adalah...",
+        options: [
+          "Enterokinase",
+          "Protease",
+          "Trombokinase",
+          "Katalase"
+        ],
+        correctAnswer: "Trombokinase"
+      },
+      {
+        id: 34,
+        question: "Klep yang terdapat diantara serambi kiri dan bilik kiri adalah...",
+        options: [
+          "Semilunalis",
+          "Bikuspidalis",
+          "Pulmonalis",
+          "Trikuspidalis"
+        ],
+        correctAnswer: "Bikuspidalis"
+      },
+      {
+        id: 35,
+        question: "Peredaran darah yang aliran darahnya mengalir di dalam pembuluh darah, dikenal dengan peredaran darah...",
+        options: [
+          "Terbuka",
+          "Rangkap",
+          "Kecil",
+          "Tertutup"
+        ],
+        correctAnswer: "Tertutup"
+      },
+      {
+        id: 36,
+        question: "Berikut ini yang merupakan ciri-ciri pembuluh darah arteri adalah...",
+        options: [
+          "Terletak lebih ke dalam dari permukaan tubuh",
+          "Memiliki lapisan elastis yang tipis",
+          "Denyut tidak terasa",
+          "Memiliki banyak katup di sepanjang pembuluh"
+        ],
+        correctAnswer: "Terletak lebih ke dalam dari permukaan tubuh"
+      },
+      {
+        id: 37,
+        question: "Berikut ini urutan peredaran darah kecil yang tepat adalah...",
+        options: [
+          "Bilik kanan--vena pulmonalis--paru-paru--arteri pulmonalis--serambi kanan",
+          "Bilik kanan--arteri pulmonalis--paru-paru--vena pulmonalis--serambi kiri",
+          "Bilik kiri--arteri1 pulmonalis--paru-paru--vena cava--serambi kanan",
+          "Bilik kiri--vena pulmonalis--paru-paru--arteri pulmonalis--serambi kiri"
+        ],
+        correctAnswer: "Bilik kanan--arteri pulmonalis--paru-paru--vena pulmonalis--serambi kiri"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI
+     * =========================================================================
+     */
+    const state = {
+      playerName: "Pahlawan Biologi",
+      durationPerQuestion: 30, // 15, 30, atau 60 detik
+      questions: [],          // Daftar soal teracak untuk sesi berjalan
+      currentIndex: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      thanosHp: 100,
+      heroHp: 100,
+      timeLeft: 30,
+      timerId: null,
+      answeredCurrent: false,
+      reviews: []             // Menyimpan riwayat jawaban user per soal
+    };
+
+    /**
+     * =========================================================================
+     * REFERENSI ELEMEN DOM
+     * =========================================================================
+     */
+    const els = {
+      startScreen: document.getElementById("start-screen"),
+      quizScreen: document.getElementById("quiz-screen"),
+      resultScreen: document.getElementById("result-screen"),
+      messageBanner: document.getElementById("message-banner"),
+
+      playerNameInput: document.getElementById("player-name-input"),
+      durationButtons: document.querySelectorAll(".duration-btn"),
+      startQuizBtn: document.getElementById("start-quiz-btn"),
+
+      hudPlayerName: document.getElementById("hud-player-name"),
+      hudQuestionCounter: document.getElementById("hud-question-counter"),
+      hudCorrectCount: document.getElementById("hud-correct-count"),
+      hudLiveScore: document.getElementById("hud-live-score"),
+
+      battleArena: document.getElementById("battle-arena"),
+      heroAttackBeam: document.getElementById("hero-attack-beam"),
+      thanosAttackBeam: document.getElementById("thanos-attack-beam"),
+      arenaHeroLabel: document.getElementById("arena-hero-label"),
+      heroHpText: document.getElementById("hero-hp-text"),
+      heroHpBar: document.getElementById("hero-hp-bar"),
+      thanosHpText: document.getElementById("thanos-hp-text"),
+      thanosHpBar: document.getElementById("thanos-hp-bar"),
+      arenaThanosAvatar: document.getElementById("arena-thanos-avatar"),
+      battleStatusLeft: document.getElementById("battle-status-left"),
+      battleStatusRight: document.getElementById("battle-status-right"),
+
+      timerReadout: document.getElementById("timer-readout"),
+      timerProgressBar: document.getElementById("timer-progress-bar"),
+      questionNoteBadge: document.getElementById("question-note-badge"),
+      questionIndexLabel: document.getElementById("question-index-label"),
+      questionText: document.getElementById("question-text"),
+      optionsContainer: document.getElementById("options-container"),
+
+      feedbackBox: document.getElementById("feedback-box"),
+      feedbackTitle: document.getElementById("feedback-title"),
+      feedbackDetail: document.getElementById("feedback-detail"),
+      nextQuestionBtn: document.getElementById("next-question-btn"),
+
+      resultQuizTitle: document.getElementById("result-quiz-title"),
+      resultPlayerName: document.getElementById("result-player-name"),
+      resultDurationLabel: document.getElementById("result-duration-label"),
+      resultFinalScore: document.getElementById("result-final-score"),
+      resultScoreFormula: document.getElementById("result-score-formula"),
+      resultCorrectTotal: document.getElementById("result-correct-total"),
+      resultTotalQuestionsLabel: document.getElementById("result-total-questions-label"),
+      resultWrongTotal: document.getElementById("result-wrong-total"),
+      resultThanosVisual: document.getElementById("result-thanos-visual"),
+      resultBattleVerdict: document.getElementById("result-battle-verdict"),
+      resultBattleSubtext: document.getElementById("result-battle-subtext"),
+      playAgainBtn: document.getElementById("play-again-btn"),
+      backToLobbyBtn: document.getElementById("back-to-lobby-btn"),
+      reviewSummaryBadge: document.getElementById("review-summary-badge"),
+      reviewList: document.getElementById("review-list")
+    };
+
+    /**
+     * =========================================================================
+     * FUNGSI BANTU (SHUFFLE, FORMAT, NOTIFIKASI)
+     * =========================================================================
+     */
+
+    /**
+     * Mengacak isi array menggunakan algoritma Fisher-Yates tanpa mengubah array asli.
+     */
+    function shuffleArray(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Membersihkan awalan huruf seperti "A. " atau "C." bila ada agar tidak ganda.
+     */
+    function cleanOptionPrefix(text) {
+      return String(text).replace(/^[A-Da-d]\s*[\.)]\s*/, "").trim();
+    }
+
+    /**
+     * Format durasi menjadi label yang mudah dibaca.
+     */
+    function formatDurationLabel(seconds) {
+      if (seconds === 60) return "1 Menit (60 detik)";
+      return `${seconds} Detik`;
+    }
+
+    /**
+     * Format waktu countdown di bagian atas soal.
+     */
+    function formatCountdown(seconds) {
+      if (seconds >= 60) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${String(secs).padStart(2, "0")}`;
+      }
+      return `${seconds} detik`;
+    }
+
+    /**
+     * Menghitung skor sesuai rumus: score = (jumlahBenar / totalSoal) * 100
+     */
+    function calculateScore(correct, total) {
+      if (!total || total <= 0) return 0;
+      const raw = (correct / total) * 100;
+      return Math.round(raw * 100) / 100;
+    }
+
+    /**
+     * Menampilkan pesan banner ramah tanpa menggunakan alert().
+     */
+    function showBanner(message, type = "info") {
+      els.messageBanner.textContent = message;
+      els.messageBanner.classList.remove("hidden", "bg-amber-950/90", "border-amber-400/50", "text-amber-200", "bg-emerald-950/90", "border-emerald-400/50", "text-emerald-200");
+
+      if (type === "success") {
+        els.messageBanner.classList.add("bg-emerald-950/90", "border-emerald-400/50", "text-emerald-200");
+      } else {
+        els.messageBanner.classList.add("bg-amber-950/90", "border-amber-400/50", "text-amber-200");
+      }
+    }
+
+    function hideBanner() {
+      els.messageBanner.classList.add("hidden");
+    }
+
+    /**
+     * =========================================================================
+     * LOGIKA PERSIAPAN & PENGACAKAN KUIS
+     * =========================================================================
+     */
+
+    /**
+     * Menyiapkan paket soal teracak beserta opsi jawaban yang ikut teracak.
+     */
+    function buildShuffledQuestions() {
+      const shuffledBank = shuffleArray(RAW_QUESTIONS);
+      return shuffledBank.map((q) => {
+        const cleanedOptions = q.options.map((opt) => cleanOptionPrefix(opt));
+        const cleanedCorrect = cleanOptionPrefix(q.correctAnswer);
+        return {
+          id: q.id,
+          question: q.question,
+          note: q.note || "",
+          options: shuffleArray(cleanedOptions),
+          correctAnswer: cleanedCorrect
+        };
+      });
+    }
+
+    /**
+     * Memulai sesi kuis baru dengan urutan soal & jawaban yang selalu baru.
+     */
+    function startNewQuiz() {
+      try {
+        clearQuestionTimer();
+        hideBanner();
+
+        const rawName = els.playerNameInput.value.trim();
+        state.playerName = rawName.length > 0 ? rawName : "Pahlawan Biologi";
+        els.playerNameInput.value = state.playerName;
+
+        state.questions = buildShuffledQuestions();
+        state.currentIndex = 0;
+        state.correctCount = 0;
+        state.wrongCount = 0;
+        state.thanosHp = 100;
+        state.heroHp = 100;
+        state.answeredCurrent = false;
+        state.reviews = [];
+
+        els.hudPlayerName.textContent = state.playerName;
+        els.arenaHeroLabel.textContent = state.playerName;
+        els.battleStatusLeft.textContent = "Siap melancarkan serangan ilmu pengetahuan!";
+        els.battleStatusRight.textContent = "Menggenggam Infinity Gauntlet...";
+        els.arenaThanosAvatar.classList.remove("animate-dust-fade", "animate-thanos-hit");
+
+        updateHealthBars();
+        updateHudStats();
+
+        els.startScreen.classList.add("hidden");
+        els.resultScreen.classList.add("hidden");
+        els.quizScreen.classList.remove("hidden");
+
+        renderQuestion(0);
+      } catch (err) {
+        console.error("Gagal memulai kuis:", err);
+        showBanner("Terjadi kendala saat menyiapkan soal kuis. Silakan muat ulang halaman.", "info");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * TIMER & RENDER PERTANYAAN
+     * =========================================================================
+     */
+
+    function clearQuestionTimer() {
+      if (state.timerId !== null) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const total = state.durationPerQuestion;
+      const pct = Math.max(0, Math.min(100, (state.timeLeft / total) * 100));
+      els.timerReadout.textContent = formatCountdown(state.timeLeft);
+      els.timerProgressBar.style.width = `${pct}%`;
+
+      // Ubah warna indikator teks saat waktu tinggal sedikit
+      els.timerReadout.classList.remove("text-amber-300", "text-rose-400", "animate-pulse");
+      if (state.timeLeft <= Math.max(4, Math.ceil(total * 0.2))) {
+        els.timerReadout.classList.add("text-rose-400", "animate-pulse");
+      } else {
+        els.timerReadout.classList.add("text-amber-300");
+      }
+    }
+
+    function startQuestionTimer() {
+      clearQuestionTimer();
+      state.timeLeft = state.durationPerQuestion;
+      updateTimerUI();
+
+      state.timerId = setInterval(() => {
+        if (state.answeredCurrent) {
+          clearQuestionTimer();
+          return;
+        }
+        state.timeLeft -= 1;
+        updateTimerUI();
+
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          updateTimerUI();
+          clearQuestionTimer();
+          handleTimeExpired();
+        }
+      }, 1000);
+    }
+
+    /**
+     * Menampilkan soal pada indeks tertentu.
+     */
+    function renderQuestion(index) {
+      const q = state.questions[index];
+      const totalQ = state.questions.length;
+
+      state.answeredCurrent = false;
+      els.feedbackBox.classList.add("hidden");
+      els.feedbackBox.classList.remove("bg-emerald-950/90", "border-emerald-400", "text-emerald-100", "bg-rose-950/90", "border-rose-400", "text-rose-100", "bg-amber-950/90", "border-amber-400", "text-amber-100");
+
+      els.hudQuestionCounter.textContent = `${index + 1} / ${totalQ}`;
+      els.questionIndexLabel.textContent = `Pertanyaan #${index + 1} dari ${totalQ}`;
+      els.questionText.textContent = q.question;
+
+      if (q.note) {
+        els.questionNoteBadge.textContent = q.note;
+        els.questionNoteBadge.classList.remove("hidden");
+      } else {
+        els.questionNoteBadge.classList.add("hidden");
+      }
+
+      els.nextQuestionBtn.textContent = (index === totalQ - 1)
+        ? "Lihat Hasil Duel & Review →"
+        : "Soal Berikutnya →";
+
+      // Render tombol pilihan jawaban dengan huruf A, B, C, D
+      const letters = ["A", "B", "C", "D"];
+      els.optionsContainer.innerHTML = "";
+
+      q.options.forEach((optionText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 font-semibold text-sm sm:text-base cursor-pointer";
+        btn.dataset.optionValue = optionText;
+
+        const badge = document.createElement("span");
+        badge.className = "option-badge w-8 h-8 rounded-xl bg-slate-950 border border-purple-400/30 text-amber-300 font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0";
+        badge.textContent = letters[idx] || String(idx + 1);
+
+        const label = document.createElement("span");
+        label.className = "flex-1 leading-snug";
+        label.textContent = optionText;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+
+        btn.addEventListener("click", () => handleSelectOption(optionText, btn));
+        els.optionsContainer.appendChild(btn);
+      });
+
+      startQuestionTimer();
+    }
+
+    /**
+     * =========================================================================
+     * ANIMASI PERTARUNGAN MELAWAN THANOS & EVALUASI JAWABAN
+     * =========================================================================
+     */
+
+    function updateHealthBars() {
+      const safeThanos = Math.max(0, Math.min(100, state.thanosHp));
+      const safeHero = Math.max(0, Math.min(100, state.heroHp));
+
+      els.thanosHpBar.style.width = `${safeThanos}%`;
+      els.thanosHpText.textContent = `${Math.round(safeThanos)}%`;
+
+      els.heroHpBar.style.width = `${safeHero}%`;
+      els.heroHpText.textContent = `${Math.round(safeHero)}%`;
+    }
+
+    function updateHudStats() {
+      const totalQ = state.questions.length || RAW_QUESTIONS.length;
+      const liveScore = calculateScore(state.correctCount, totalQ);
+
+      els.hudCorrectCount.textContent = String(state.correctCount);
+      els.hudLiveScore.textContent = liveScore.toFixed(1).replace(/\.0$/, "");
+    }
+
+    /**
+     * Memicu animasi serangan pahlawan yang mengenai Thanos.
+     */
+    function triggerHeroAttackAnimation() {
+      const totalQ = state.questions.length || 36;
+      const damagePerHit = 100 / totalQ;
+      state.thanosHp = Math.max(0, state.thanosHp - damagePerHit);
+      updateHealthBars();
+
+      els.heroAttackBeam.classList.remove("hidden", "animate-beam-shoot");
+      void els.heroAttackBeam.offsetWidth;
+      els.heroAttackBeam.classList.add("animate-beam-shoot");
+
+      els.arenaThanosAvatar.classList.remove("animate-thanos-hit");
+      void els.arenaThanosAvatar.offsetWidth;
+      els.arenaThanosAvatar.classList.add("animate-thanos-hit");
+
+      els.battleStatusLeft.textContent = `Serangan telak! HP Thanos berkurang!`;
+      els.battleStatusRight.textContent = state.thanosHp <= 0
+        ? "Thanos nyaris tumbang!"
+        : "Thanos terhuyung terkena energi!";
+
+      setTimeout(() => {
+        els.heroAttackBeam.classList.add("hidden");
+      }, 700);
+    }
+
+    /**
+     * Memicu animasi serangan balik Thanos saat jawaban salah atau waktu habis.
+     */
+    function triggerThanosCounterAttackAnimation(reasonText) {
+      const totalQ = state.questions.length || 36;
+      const heroDamage = 100 / totalQ;
+      state.heroHp = Math.max(0, state.heroHp - heroDamage);
+      updateHealthBars();
+
+      els.thanosAttackBeam.classList.remove("hidden", "animate-thanos-blast");
+      void els.thanosAttackBeam.offsetWidth;
+      els.thanosAttackBeam.classList.add("animate-thanos-blast");
+
+      els.battleArena.classList.remove("animate-screen-shake");
+      void els.battleArena.offsetWidth;
+      els.battleArena.classList.add("animate-screen-shake");
+
+      els.battleStatusRight.textContent = `Thanos menyerang balik (${reasonText})!`;
+      els.battleStatusLeft.textContent = "Pertahanan pahlawan terguncang!";
+
+      setTimeout(() => {
+        els.thanosAttackBeam.classList.add("hidden");
+      }, 700);
+    }
+
+    /**
+     * Mengunci semua tombol opsi dan mewarnai benar (hijau) / salah (merah).
+     */
+    function highlightOptionsAfterAnswer(correctAnswer, chosenAnswer) {
+      const buttons = els.optionsContainer.querySelectorAll(".option-btn");
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        const val = btn.dataset.optionValue;
+
+        if (val === correctAnswer) {
+          btn.classList.add("option-correct");
+        } else if (chosenAnswer && val === chosenAnswer && chosenAnswer !== correctAnswer) {
+          btn.classList.add("option-wrong");
+        } else {
+          btn.classList.add("option-dimmed");
+        }
+      });
+    }
+
+    /**
+     * Penanganan ketika pengguna menekan salah satu pilihan jawaban.
+     */
+    function handleSelectOption(selectedOption) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      clearQuestionTimer();
+
+      const currentQ = state.questions[state.currentIndex];
+      const isCorrect = selectedOption === currentQ.correctAnswer;
+
+      highlightOptionsAfterAnswer(currentQ.correctAnswer, selectedOption);
+
+      els.feedbackBox.classList.remove("hidden");
+
+      if (isCorrect) {
+        state.correctCount += 1;
+        updateHudStats();
+        triggerHeroAttackAnimation();
+
+        els.feedbackBox.classList.add("bg-emerald-950/90", "border-emerald-400", "text-emerald-100");
+        els.feedbackTitle.className = "text-base sm:text-lg font-extrabold text-emerald-300";
+        els.feedbackTitle.textContent = "Jawaban Benar! Serangan Meluncur ke Thanos!";
+        els.feedbackDetail.className = "text-xs sm:text-sm text-emerald-100";
+        els.feedbackDetail.textContent = `Hebat, ${state.playerName}! Jawaban "${currentQ.correctAnswer}" tepat sekali.`;
+      } else {
+        state.wrongCount += 1;
+        updateHudStats();
+        triggerThanosCounterAttackAnimation("jawaban kurang tepat");
+
+        els.feedbackBox.classList.add("bg-rose-950/90", "border-rose-400", "text-rose-100");
+        els.feedbackTitle.className = "text-base sm:text-lg font-extrabold text-rose-300";
+        els.feedbackTitle.textContent = "Jawaban Kurang Tepat! Thanos Menyerang Balik!";
+        els.feedbackDetail.className = "text-xs sm:text-sm text-rose-100";
+        els.feedbackDetail.innerHTML = `Kamu memilih <strong class="underline">${escapeHtml(selectedOption)}</strong>. Jawaban yang benar adalah <strong class="text-emerald-300">${escapeHtml(currentQ.correctAnswer)}</strong>.`;
+      }
+
+      state.reviews.push({
+        number: state.currentIndex + 1,
+        question: currentQ.question,
+        userAnswer: selectedOption,
+        correctAnswer: currentQ.correctAnswer,
+        isCorrect,
+        isExpired: false
+      });
+    }
+
+    /**
+     * Penanganan ketika waktu countdown habis pada suatu soal.
+     */
+    function handleTimeExpired() {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const currentQ = state.questions[state.currentIndex];
+      state.wrongCount += 1;
+      updateHudStats();
+
+      // Tampilkan jawaban yang benar secara jelas
+      highlightOptionsAfterAnswer(currentQ.correctAnswer, null);
+      triggerThanosCounterAttackAnimation("waktu habis");
+
+      els.feedbackBox.classList.remove("hidden");
+      els.feedbackBox.classList.add("bg-amber-950/90", "border-amber-400", "text-amber-100");
+      els.feedbackTitle.className = "text-base sm:text-lg font-extrabold text-amber-300";
+      els.feedbackTitle.textContent = "Waktu Habis! Infinity Stone Memicu Serangan!";
+      els.feedbackDetail.className = "text-xs sm:text-sm text-amber-100";
+      els.feedbackDetail.innerHTML = `Waktu habis sebelum sempat menjawab. Jawaban yang benar adalah <strong class="text-emerald-300">${escapeHtml(currentQ.correctAnswer)}</strong>.`;
+
+      state.reviews.push({
+        number: state.currentIndex + 1,
+        question: currentQ.question,
+        userAnswer: "Tidak dijawab / Waktu habis",
+        correctAnswer: currentQ.correctAnswer,
+        isCorrect: false,
+        isExpired: true
+      });
+    }
+
+    /**
+     * Melanjutkan ke soal berikutnya atau menampilkan layar hasil akhir.
+     */
+    function goToNextQuestion() {
+      if (!state.answeredCurrent) return;
+
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        renderQuestion(state.currentIndex);
+      } else {
+        showFinalResultAndReview();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * LAYAR HASIL AKHIR & REVIEW LENGKAP SEMUA SOAL
+     * =========================================================================
+     */
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderResultThanosSvg(isVictory) {
+      if (isVictory) {
+        // Animasi Thanos tumbang / memudar menjadi debu kosmik
+        return `
+          <svg viewBox="0 0 200 200" class="w-full h-full animate-dust-fade" aria-label="Thanos Tumbang">
+            <circle cx="100" cy="105" r="70" fill="#22c55e" opacity="0.16" />
+            <path d="M55 110 C60 72, 140 72, 145 110 L138 145 C134 158, 66 158, 62 145 Z" fill="#6b21a8" opacity="0.65" stroke="#86efac" stroke-width="2" stroke-dasharray="6 4" />
+            <path d="M76 96 L92 104 M92 96 L76 104" stroke="#fef08a" stroke-width="3" stroke-linecap="round" />
+            <path d="M108 96 L124 104 M124 96 L108 104" stroke="#fef08a" stroke-width="3" stroke-linecap="round" />
+            <path d="M84 128 Q100 120 116 128" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round" />
+            <!-- Partikel debu -->
+            <circle cx="45" cy="65" r="4" fill="#c084fc" />
+            <circle cx="155" cy="72" r="5" fill="#fde047" />
+            <circle cx="62" cy="48" r="3" fill="#86efac" />
+            <circle cx="142" cy="150" r="4" fill="#a855f7" />
+          </svg>
+        `;
+      }
+
+      // Animasi Thanos menang / menyeringai dengan Infinity Gauntlet
+      return `
+        <svg viewBox="0 0 200 200" class="w-full h-full animate-float-slow" aria-label="Thanos Menyeringai">
+          <circle cx="100" cy="102" r="76" fill="#9333ea" opacity="0.25" />
+          <path d="M45 170 C50 126, 74 112, 100 112 C126 112, 150 126, 155 170 Z" fill="#b45309" stroke="#fde047" stroke-width="2.5" />
+          <path d="M68 62 C68 38, 132 38, 132 62 L128 96 C126 108, 114 114, 100 114 C86 114, 74 108, 72 96 Z" fill="#7e22ce" stroke="#d8b4fe" stroke-width="2" />
+          <circle cx="88" cy="76" r="4" fill="#fde047" />
+          <circle cx="112" cy="76" r="4" fill="#fde047" />
+          <path d="M84 90 Q100 100 116 89" fill="none" stroke="#2e1065" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Gauntlet menyala -->
+          <rect x="122" y="122" width="38" height="38" rx="9" fill="#d97706" stroke="#fde047" stroke-width="2.5" />
+          <circle cx="133" cy="134" r="3.5" fill="#ef4444" />
+          <circle cx="142" cy="133" r="3.5" fill="#eab308" />
+          <circle cx="150" cy="134" r="3.5" fill="#3b82f6" />
+          <circle cx="141" cy="145" r="4" fill="#a855f7" />
+        </svg>
+      `;
+    }
+
+    function showFinalResultAndReview() {
+      clearQuestionTimer();
+      els.quizScreen.classList.add("hidden");
+      els.resultScreen.classList.remove("hidden");
+
+      const totalQ = state.questions.length;
+      const finalScore = calculateScore(state.correctCount, totalQ);
+      const formattedScore = Number.isInteger(finalScore) ? String(finalScore) : finalScore.toFixed(2).replace(/\.?0+$/, "");
+
+      els.resultQuizTitle.textContent = QUIZ_TITLE;
+      els.resultPlayerName.textContent = state.playerName;
+      els.resultDurationLabel.textContent = formatDurationLabel(state.durationPerQuestion);
+      els.resultFinalScore.textContent = formattedScore;
+      els.resultScoreFormula.textContent = `(${state.correctCount} / ${totalQ}) × 100 = ${formattedScore}`;
+      els.resultCorrectTotal.textContent = String(state.correctCount);
+      els.resultTotalQuestionsLabel.textContent = `dari ${totalQ} soal`;
+      els.resultWrongTotal.textContent = String(state.wrongCount);
+      els.reviewSummaryBadge.textContent = `${totalQ} Soal Ditinjau`;
+
+      const isVictory = finalScore >= 60;
+      els.resultThanosVisual.innerHTML = renderResultThanosSvg(isVictory);
+
+      if (finalScore >= 85) {
+        els.resultBattleVerdict.className = "mt-2 text-base sm:text-lg font-extrabold text-emerald-400";
+        els.resultBattleVerdict.textContent = "KEMENANGAN MUTLAK! THANOS TUMBANG!";
+        els.resultBattleSubtext.textContent = `${state.playerName} menguasai sistem pencernaan & peredaran darah dan menggagalkan rencana Infinity Gauntlet!`;
+      } else if (isVictory) {
+        els.resultBattleVerdict.className = "mt-2 text-base sm:text-lg font-extrabold text-teal-300";
+        els.resultBattleSubtext ? null : null;
+        els.resultBattleVerdict.textContent = "THANOS TERDESAK! MISI BERHASIL!";
+        els.resultBattleSubtext.textContent = `Bagus sekali, ${state.playerName}! Thanos melemah, namun masih bisa bangkit jika kamu lengah.`;
+      } else {
+        els.resultBattleVerdict.className = "mt-2 text-base sm:text-lg font-extrabold text-purple-300";
+        els.resultBattleVerdict.textContent = "THANOS MENDOMINASI PERTARUNGAN!";
+        els.resultBattleSubtext.textContent = `Jangan menyerah, ${state.playerName}! Pelajari review di bawah lalu acak ulang untuk membalas Thanos!`;
+      }
+
+      // Render daftar review seluruh soal
+      els.reviewList.innerHTML = "";
+      state.reviews.forEach((item) => {
+        const card = document.createElement("div");
+        const borderClass = item.isCorrect
+          ? "border-emerald-500/45 bg-emerald-950/20"
+          : "border-rose-500/45 bg-rose-950/20";
+
+        card.className = `rounded-2xl border p-4 sm:p-5 space-y-2.5 ${borderClass}`;
+
+        const statusBadge = item.isCorrect
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-400 text-slate-950">BENAR</span>`
+          : item.isExpired
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950">WAKTU HABIS</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white">SALAH</span>`;
+
+        const userAnswerColor = item.isCorrect
+          ? "text-emerald-300 font-bold"
+          : "text-rose-300 font-bold";
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold text-amber-300">Soal #${item.number}</span>
+            ${statusBadge}
+          </div>
+          <p class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(item.question)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
+            <div class="rounded-xl bg-slate-950/85 border border-slate-800 px-3 py-2">
+              <span class="text-slate-400">Jawaban Kamu: </span>
+              <span class="${userAnswerColor}">${escapeHtml(item.userAnswer)}</span>
+            </div>
+            <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 px-3 py-2">
+              <span class="text-slate-400">Jawaban Benar: </span>
+              <span class="text-emerald-300 font-bold">${escapeHtml(item.correctAnswer)}</span>
+            </div>
+          </div>
+        `;
+
+        els.reviewList.appendChild(card);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENERS & INISIALISASI
+     * =========================================================================
+     */
+
+    // Pemilihan durasi waktu per soal (15 detik, 30 detik, 1 menit)
+    els.durationButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = Number(btn.dataset.duration);
+        state.durationPerQuestion = sec;
+
+        els.durationButtons.forEach((b) => {
+          const isSelected = Number(b.dataset.duration) === sec;
+          b.classList.remove("border-amber-400", "bg-amber-400", "text-slate-950", "shadow-lg", "border-purple-500/40", "bg-slate-950/80", "text-slate-200");
+          if (isSelected) {
+            b.classList.add("border-amber-400", "bg-amber-400", "text-slate-950", "shadow-lg");
+          } else {
+            b.classList.add("border-purple-500/40", "bg-slate-950/80", "text-slate-200");
+          }
+        });
+      });
+    });
+
+    // Tombol mulai kuis
+    els.startQuizBtn.addEventListener("click", startNewQuiz);
+
+    // Tekan Enter pada input nama juga memulai kuis
+    els.playerNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startNewQuiz();
+      }
+    });
+
+    // Tombol lanjut ke soal berikutnya
+    els.nextQuestionBtn.addEventListener("click", goToNextQuestion);
+
+    // Tombol Main Lagi (Acak Ulang)
+    els.playAgainBtn.addEventListener("click", startNewQuiz);
+
+    // Tombol kembali ke lobi awal untuk mengubah nama atau durasi
+    els.backToLobbyBtn.addEventListener("click", () => {
+      clearQuestionTimer();
+      hideBanner();
+      els.resultScreen.classList.add("hidden");
+      els.quizScreen.classList.add("hidden");
+      els.startScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
